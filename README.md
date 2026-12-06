@@ -82,8 +82,8 @@ Follow these 4 simple steps to run **PlantCare AI** on your laptop.
 
 ### Step 1: Download the Project
 ```bash
-git clone <YOUR_GITHUB_REPO_URL>
-cd Plant_Diases_prediction
+git clone https://github.com/omgade52/PlantCare-AI.git
+cd PlantCare-AI
 ```
 *(Or click **Code → Download ZIP** on GitHub, extract it, and open a terminal inside the folder.)*
 
