@@ -1,0 +1,390 @@
+:root {
+  --pc-forest: #174D36;
+  --pc-primary: #28734F;
+  --pc-sage: #8BBF78;
+  --pc-soft: #EAF4EC;
+  --pc-bg: #F7FAF7;
+  --pc-white: #FFFFFF;
+  --pc-text: #17251D;
+  --pc-muted: #68766D;
+  --pc-border: #E3EBE4;
+  --pc-radius-lg: 18px;
+  --pc-radius-md: 14px;
+  --pc-shadow-sm: 0 1px 3px rgba(23, 37, 29, 0.04), 0 4px 14px rgba(23, 37, 29, 0.03);
+  --pc-shadow-md: 0 10px 30px -10px rgba(23, 77, 54, 0.12), 0 2px 8px rgba(23, 37, 29, 0.04);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--pc-bg);
+  color: var(--pc-text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  color: var(--pc-text);
+  letter-spacing: -0.02em;
+}
+
+.text-forest {
+  color: var(--pc-forest) !important;
+}
+
+.text-primary-green {
+  color: var(--pc-primary) !important;
+}
+
+.text-secondary-muted {
+  color: var(--pc-muted) !important;
+}
+
+.bg-soft-green {
+  background-color: var(--pc-soft) !important;
+}
+
+/* Navbar */
+.pc-nav {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--pc-border);
+}
+
+.pc-nav-link {
+  color: var(--pc-muted);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  transition: color 0.18s ease, background-color 0.18s ease;
+  background: transparent;
+  border: 0;
+}
+
+.pc-nav-link:hover {
+  color: var(--pc-forest);
+  background-color: var(--pc-soft);
+}
+
+.pc-nav-link.active {
+  color: var(--pc-forest);
+  background-color: var(--pc-soft);
+  font-weight: 600;
+}
+
+/* Buttons */
+.btn-forest {
+  background-color: var(--pc-forest);
+  border-color: var(--pc-forest);
+  color: #ffffff;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+}
+
+.btn-forest:hover,
+.btn-forest:focus {
+  background-color: var(--pc-primary);
+  border-color: var(--pc-primary);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -6px rgba(23, 77, 54, 0.35);
+}
+
+.btn-forest:disabled {
+  background-color: #C7D7CC;
+  border-color: #C7D7CC;
+  color: #354A3D;
+  opacity: 1;
+  transform: none;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--pc-primary);
+  outline-offset: 2px;
+}
+
+/* Horizontal pill strip on mobile, wrapped on md+ */
+.pc-pill-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 0.5rem;
+  padding-bottom: 0.35rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.pc-pill-strip::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .pc-pill-strip {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+}
+
+.btn-outline-forest {
+  background-color: var(--pc-white);
+  border: 1px solid var(--pc-border);
+  color: var(--pc-text);
+  border-radius: 12px;
+  font-weight: 600;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.15s ease;
+}
+
+.btn-outline-forest:hover {
+  border-color: var(--pc-primary);
+  background-color: var(--pc-soft);
+  color: var(--pc-forest);
+  transform: translateY(-1px);
+}
+
+/* Surface Cards */
+.pc-surface {
+  background-color: var(--pc-white);
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius-lg);
+  box-shadow: var(--pc-shadow-sm);
+}
+
+.pc-surface-hover {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.pc-surface-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(40, 115, 79, 0.35);
+  box-shadow: var(--pc-shadow-md);
+}
+
+/* Hero Visual */
+.pc-hero-frame {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--pc-border);
+  box-shadow: var(--pc-shadow-md);
+}
+
+.pc-hero-float {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--pc-border);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px -8px rgba(23, 37, 29, 0.16);
+}
+
+/* Upload Dropzone & Scanner Animation */
+.pc-dropzone {
+  border: 1.5px dashed #bfd0c3;
+  background-color: var(--pc-bg);
+  border-radius: var(--pc-radius-md);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.pc-dropzone:hover,
+.pc-dropzone.drag-active {
+  border-color: var(--pc-primary);
+  background-color: var(--pc-soft);
+}
+
+.pc-scan-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--pc-primary), var(--pc-sage), var(--pc-primary), transparent);
+  box-shadow: 0 0 12px rgba(40, 115, 79, 0.55);
+  animation: scanSweep 1.6s ease-in-out infinite;
+  z-index: 4;
+}
+
+@keyframes scanSweep {
+  0% {
+    top: 8%;
+  }
+  50% {
+    top: 90%;
+  }
+  100% {
+    top: 8%;
+  }
+}
+
+/* Chat UI */
+.pc-chat-box {
+  height: 490px;
+  overflow-y: auto;
+  background: #F9FBF9;
+  border: 1px solid var(--pc-border);
+  border-radius: 16px;
+  padding: 1.25rem;
+}
+
+.pc-chat-box-sm {
+  height: 300px;
+  overflow-y: auto;
+  background: #F9FBF9;
+  border: 1px solid var(--pc-border);
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+.pc-msg-user {
+  background: var(--pc-forest);
+  color: #ffffff;
+  border-radius: 16px 16px 4px 16px;
+  padding: 0.75rem 1rem;
+  max-width: 80%;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  box-shadow: 0 2px 8px rgba(23, 77, 54, 0.14);
+}
+
+.pc-msg-ai {
+  background: var(--pc-white);
+  color: var(--pc-text);
+  border: 1px solid var(--pc-border);
+  border-radius: 16px 16px 16px 4px;
+  padding: 0.85rem 1.05rem;
+  max-width: 86%;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  box-shadow: 0 1px 4px rgba(23, 37, 29, 0.04);
+}
+
+.pc-chat-composer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--pc-white);
+  border: 1.5px solid var(--pc-border);
+  border-radius: 14px;
+  padding: 0.35rem 0.45rem 0.35rem 0.9rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pc-chat-composer:focus-within {
+  border-color: var(--pc-primary);
+  box-shadow: 0 0 0 3px rgba(40, 115, 79, 0.12);
+}
+
+.pc-chat-composer input {
+  border: 0;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 0.93rem;
+  color: var(--pc-text);
+}
+
+.pc-typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 2px;
+}
+
+.pc-typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--pc-primary);
+  opacity: 0.4;
+  animation: pcBounce 1.2s infinite ease-in-out;
+}
+
+.pc-typing-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.pc-typing-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes pcBounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.pc-pill-chip {
+  background: var(--pc-soft);
+  color: var(--pc-forest);
+  border: 1px solid var(--pc-border);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.32rem 0.8rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pc-pill-chip:hover {
+  background: var(--pc-forest);
+  color: #ffffff;
+}
+
+/* Subtle entrance */
+.pc-fade-in {
+  animation: pcFadeIn 0.32s ease-out;
+}
+
+@keyframes pcFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pc-scan-bar,
+  .pc-fade-in {
+    animation: none !important;
+  }
+  .pc-surface-hover:hover,
+  .btn-forest:hover,
+  .btn-outline-forest:hover {
+    transform: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+  }
+  .pc-surface {
+    box-shadow: none;
+  }
+}

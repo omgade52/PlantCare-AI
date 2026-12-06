@@ -1,0 +1,851 @@
+[
+  {
+    "id": "Apple___Apple_scab",
+    "plant": "Apple",
+    "disease": "Apple Scab",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Olive-green to dark brown velvety spots on leaves and fruit.",
+      "Infected leaves may curl, yellow, and drop prematurely."
+    ],
+    "prevention": [
+      "Prune trees to improve air circulation and sunlight penetration.",
+      "Rake and destroy fallen leaves at the end of the season to reduce overwintering spores.",
+      "Select scab-resistant apple cultivars when planting."
+    ],
+    "treatment": [
+      "Remove and dispose of heavily infected leaves and fallen debris.",
+      "Consult a local agricultural extension service for region-approved fungicide schedules applied from bud break."
+    ],
+    "references": [
+      "https://extension.umn.edu/plant-diseases/apple-scab"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Apple___Black_rot",
+    "plant": "Apple",
+    "disease": "Black Rot",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Small purple flecks on leaves that enlarge into 'frogeye' lesions with tan centers and purple margins.",
+      "Mummified fruit and sunken bark cankers may also appear on the tree."
+    ],
+    "prevention": [
+      "Prune out dead wood, cankers, and mummified fruits during dormancy.",
+      "Maintain good orchard sanitation and avoid tree stress."
+    ],
+    "treatment": [
+      "Remove infected leaves, mummified fruit, and cankered branches well below visible infection.",
+      "Seek local extension guidance before applying protective fungicides."
+    ],
+    "references": [
+      "https://extension.umn.edu/plant-diseases/black-rot-apple"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Apple___Cedar_apple_rust",
+    "plant": "Apple",
+    "disease": "Cedar Apple Rust",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Bright yellow-orange spots on the upper leaf surface that may develop tiny black dots.",
+      "Tube-like spore structures may form on the underside of leaves."
+    ],
+    "prevention": [
+      "Plant rust-resistant apple varieties.",
+      "Where practical, remove nearby eastern red cedar or juniper galls in late winter."
+    ],
+    "treatment": [
+      "Remove severely affected leaves if infection is localized.",
+      "Contact a local agricultural advisor for timing of preventative sprays during spring spore release."
+    ],
+    "references": [
+      "https://extension.umn.edu/plant-diseases/cedar-apple-rust"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Apple___healthy",
+    "plant": "Apple",
+    "disease": null,
+    "is_healthy": true,
+    "plant_part": "leaf",
+    "symptoms": [
+      "No visible disease spots, lesions, or abnormal discoloration detected on the leaf."
+    ],
+    "prevention": [
+      "Continue regular watering at the root zone, balanced fertilization, and seasonal pruning.",
+      "Inspect leaves periodically for early signs of pests or fungal spots."
+    ],
+    "treatment": [
+      "No treatment required."
+    ],
+    "references": [
+      "https://extension.umn.edu/fruit/growing-apples"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Blueberry___healthy",
+    "plant": "Blueberry",
+    "disease": null,
+    "is_healthy": true,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Uniform green foliage with no visible lesions, mildew, or scorch."
+    ],
+    "prevention": [
+      "Maintain acidic, well-drained soil (pH 4.5-5.5) and mulch to retain moisture.",
+      "Prune older canes annually to maintain airflow."
+    ],
+    "treatment": [
+      "No treatment required."
+    ],
+    "references": [
+      "https://extension.umn.edu/fruit/growing-blueberries-home-garden"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Cherry_(including_sour)___Powdery_mildew",
+    "plant": "Cherry",
+    "disease": "Powdery Mildew",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "White, powdery fungal growth on young leaves and shoots.",
+      "Leaves may curl upward, pucker, and become stunted."
+    ],
+    "prevention": [
+      "Prune canopy to improve airflow and reduce humidity around foliage.",
+      "Avoid excessive nitrogen fertilization that promotes overly lush, susceptible shoots."
+    ],
+    "treatment": [
+      "Prune and discard heavily infected shoots.",
+      "Consult a local agricultural extension service for approved sulfur or biological fungicide options."
+    ],
+    "references": [
+      "https://ipm.ucanr.edu/agriculture/cherry/powdery-mildew/"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Cherry_(including_sour)___healthy",
+    "plant": "Cherry",
+    "disease": null,
+    "is_healthy": true,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Healthy green cherry leaf with no powdery coating or necrotic spots."
+    ],
+    "prevention": [
+      "Water at the base of the tree rather than overhead.",
+      "Monitor new growth in spring and summer for early mildew or leaf spot."
+    ],
+    "treatment": [
+      "No treatment required."
+    ],
+    "references": [
+      "https://extension.umn.edu/fruit/growing-stone-fruits-home-garden"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "plant": "Corn (Maize)",
+    "disease": "Gray Leaf Spot (Cercospora Leaf Spot)",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Narrow, rectangular tan-to-gray lesions bounded by leaf veins.",
+      "Lesions may coalesce under humid conditions, blighting large leaf areas."
+    ],
+    "prevention": [
+      "Plant resistant maize hybrids.",
+      "Rotate corn with non-host crops and manage crop residue to reduce overwintering inoculum."
+    ],
+    "treatment": [
+      "Remove severely affected lower leaves in small plots if practical.",
+      "Consult an agronomist or local extension officer before applying foliar fungicides."
+    ],
+    "references": [
+      "https://extension.umn.edu/corn-pest-management/gray-leaf-spot-corn"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Corn_(maize)___Common_rust_",
+    "plant": "Corn (Maize)",
+    "disease": "Common Rust",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Cinnamon-brown, elongated pustules scattered on both upper and lower leaf surfaces.",
+      "Pustules darken to black late in the season."
+    ],
+    "prevention": [
+      "Use rust-resistant corn hybrids.",
+      "Plant early in the recommended window to reduce exposure to peak windborne spore loads."
+    ],
+    "treatment": [
+      "Mild infections often do not require chemical intervention in field corn.",
+      "For high-value sweet corn, consult local extension guidelines on threshold-based fungicide use."
+    ],
+    "references": [
+      "https://extension.umn.edu/corn-pest-management/common-rust-corn"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Corn_(maize)___Northern_Leaf_Blight",
+    "plant": "Corn (Maize)",
+    "disease": "Northern Corn Leaf Blight",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Long, elliptical, cigar-shaped grayish-green to tan lesions on leaves.",
+      "Severe infection causes premature leaf death and yield loss."
+    ],
+    "prevention": [
+      "Select hybrids with strong resistance ratings.",
+      "Practice crop rotation and residue management."
+    ],
+    "treatment": [
+      "Monitor disease progression around tasseling and silking.",
+      "Seek local extension advice for economic thresholds and approved fungicide options."
+    ],
+    "references": [
+      "https://extension.umn.edu/corn-pest-management/northern-corn-leaf-blight"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Corn_(maize)___healthy",
+    "plant": "Corn (Maize)",
+    "disease": null,
+    "is_healthy": true,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Clean, green maize leaf without rust pustules or necrotic blight lesions."
+    ],
+    "prevention": [
+      "Maintain proper plant spacing, balanced soil fertility, and crop rotation.",
+      "Scout fields regularly during warm, humid weather."
+    ],
+    "treatment": [
+      "No treatment required."
+    ],
+    "references": [
+      "https://extension.umn.edu/crop-production/corn"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Grape___Black_rot",
+    "plant": "Grape",
+    "disease": "Black Rot",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Reddish-brown circular leaf spots with dark borders and tiny black fruiting bodies in the center.",
+      "Infected berries shrivel into hard, black mummies."
+    ],
+    "prevention": [
+      "Prune vines for good air circulation and sunlight exposure.",
+      "Remove mummified berries and infected tendrils during winter pruning."
+    ],
+    "treatment": [
+      "Remove affected leaves and mummies promptly to limit spread.",
+      "Consult local viticulture extension guidance for early-season protective sprays."
+    ],
+    "references": [
+      "https://extension.umn.edu/fruit/growing-grapes-home-garden"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Grape___Esca_(Black_Measles)",
+    "plant": "Grape",
+    "disease": "Esca (Black Measles)",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Interveinal yellowing or reddening on leaves creating a 'tiger-stripe' pattern.",
+      "Dark spotting on berries and internal wood streaking may occur."
+    ],
+    "prevention": [
+      "Avoid large pruning wounds during wet weather and sanitize pruning tools.",
+      "Remove dead or severely affected wood cleanly."
+    ],
+    "treatment": [
+      "There is no reliable chemical cure for trunk-infected vines; manage vine stress and prune out symptomatic cordons.",
+      "Consult a local viticulture specialist for trunk-disease management."
+    ],
+    "references": [
+      "https://ipm.ucanr.edu/agriculture/grape/esca-black-measles/"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+    "plant": "Grape",
+    "disease": "Leaf Blight (Isariopsis Leaf Spot)",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Irregular dark brown to reddish spots on older leaves, often with yellow halos.",
+      "Severe cases lead to premature defoliation."
+    ],
+    "prevention": [
+      "Maintain an open canopy via proper trellising and pruning.",
+      "Collect and destroy fallen infected leaves."
+    ],
+    "treatment": [
+      "Remove heavily infected leaves and improve airflow.",
+      "Check with local agricultural extension services for approved vineyard fungicides if widespread."
+    ],
+    "references": [
+      "https://vikaspedia.in/agriculture/crop-production/integrated-pest-managment/ipm-for-fruit-crops/ipm-strategies-for-grapes/diseases-of-grapes"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Grape___healthy",
+    "plant": "Grape",
+    "disease": null,
+    "is_healthy": true,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Healthy grapevine leaf with uniform green color and no spotting."
+    ],
+    "prevention": [
+      "Maintain balanced irrigation, canopy management, and seasonal sanitation.",
+      "Inspect undersides of leaves regularly during humid periods."
+    ],
+    "treatment": [
+      "No treatment required."
+    ],
+    "references": [
+      "https://extension.umn.edu/fruit/growing-grapes-home-garden"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Orange___Haunglongbing_(Citrus_greening)",
+    "plant": "Orange (Citrus)",
+    "disease": "Huanglongbing (Citrus Greening)",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Asymmetrical blotchy mottling of leaves (yellow patches crossing leaf veins).",
+      "Shoots may become stunted with small, lopsided, bitter fruit."
+    ],
+    "prevention": [
+      "Use certified disease-free nursery stock.",
+      "Monitor and manage Asian citrus psyllid vectors according to local agricultural regulations."
+    ],
+    "treatment": [
+      "There is no known cure for Huanglongbing; infected trees often serve as a reservoir.",
+      "Contact your local agriculture department or extension office immediately for confirmation and vector-control guidance."
+    ],
+    "references": [
+      "https://ipm.ucanr.edu/agriculture/citrus/huanglongbing-hlb-or-citrus-greening/"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Peach___Bacterial_spot",
+    "plant": "Peach",
+    "disease": "Bacterial Spot",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Small, angular, water-soaked spots that turn purple-brown and may drop out, leaving a 'shot-hole' appearance.",
+      "Heavily infected leaves turn yellow and drop early."
+    ],
+    "prevention": [
+      "Plant resistant peach cultivars and avoid planting in exposed, windy sites.",
+      "Prune to promote rapid leaf drying and avoid excessive nitrogen."
+    ],
+    "treatment": [
+      "Remove severely affected twigs during dry weather.",
+      "Consult local extension services for approved copper or bactericide programs."
+    ],
+    "references": [
+      "https://ipm.ucanr.edu/agriculture/peach/bacterial-spot/"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Peach___healthy",
+    "plant": "Peach",
+    "disease": null,
+    "is_healthy": true,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Healthy peach leaf with no shot-hole lesions or yellowing."
+    ],
+    "prevention": [
+      "Ensure good drainage, open-center pruning, and balanced fertilization.",
+      "Monitor leaves in spring and after rainstorms."
+    ],
+    "treatment": [
+      "No treatment required."
+    ],
+    "references": [
+      "https://extension.umn.edu/fruit/growing-stone-fruits-home-garden"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Pepper,_bell___Bacterial_spot",
+    "plant": "Bell Pepper",
+    "disease": "Bacterial Spot",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Small, water-soaked circular spots on leaves that turn dark brown to black, sometimes with yellow halos.",
+      "Leaves may turn yellow and fall off, exposing fruit to sunscald."
+    ],
+    "prevention": [
+      "Use certified disease-free seeds or transplants and resistant varieties.",
+      "Avoid overhead irrigation and do not work in wet fields to prevent spreading bacteria.",
+      "Rotate out of peppers and tomatoes for 2-3 years."
+    ],
+    "treatment": [
+      "Remove and destroy heavily infected plants or leaves.",
+      "Consult a local extension office regarding approved copper-based protectants."
+    ],
+    "references": [
+      "https://extension.umn.edu/disease-management/bacterial-spot-tomato-and-pepper"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Pepper,_bell___healthy",
+    "plant": "Bell Pepper",
+    "disease": null,
+    "is_healthy": true,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Glossy green bell pepper leaf free of water-soaked spots or yellowing."
+    ],
+    "prevention": [
+      "Water at the soil line, mulch around plants, and practice crop rotation.",
+      "Inspect lower leaves weekly."
+    ],
+    "treatment": [
+      "No treatment required."
+    ],
+    "references": [
+      "https://extension.umn.edu/vegetables/growing-peppers"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Potato___Early_blight",
+    "plant": "Potato",
+    "disease": "Early Blight",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Dark brown spots with concentric rings ('target-board' pattern) on older, lower leaves.",
+      "Yellowing around lesions leading to premature leaf drop."
+    ],
+    "prevention": [
+      "Plant certified disease-free seed tubers and rotate crops every 2-3 years.",
+      "Water at the base and maintain adequate nitrogen and potassium nutrition."
+    ],
+    "treatment": [
+      "Remove affected lower leaves to slow spread.",
+      "Consult local agricultural extension recommendations for protectant fungicides if conditions remain humid."
+    ],
+    "references": [
+      "https://extension.umn.edu/disease-management/early-blight-tomato-and-potato"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Potato___Late_blight",
+    "plant": "Potato",
+    "disease": "Late Blight",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Irregular, water-soaked pale-to-dark green lesions that rapidly turn brown-black.",
+      "White, cottony mold growth may appear on leaf undersides in cool, wet weather."
+    ],
+    "prevention": [
+      "Use certified blight-free seed tubers and destroy volunteer potato/tomato plants.",
+      "Ensure good spacing and avoid overhead watering late in the day."
+    ],
+    "treatment": [
+      "Because late blight spreads rapidly, remove and bag infected foliage immediately.",
+      "Contact your local agricultural extension service urgently for recommended blight management."
+    ],
+    "references": [
+      "https://extension.umn.edu/disease-management/late-blight"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Potato___healthy",
+    "plant": "Potato",
+    "disease": null,
+    "is_healthy": true,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Healthy potato foliage without target spots or water-soaked blight lesions."
+    ],
+    "prevention": [
+      "Hill soil around stems, rotate crops, and scout regularly during cool, damp weather."
+    ],
+    "treatment": [
+      "No treatment required."
+    ],
+    "references": [
+      "https://extension.umn.edu/vegetables/growing-potatoes"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Raspberry___healthy",
+    "plant": "Raspberry",
+    "disease": null,
+    "is_healthy": true,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Clean, healthy raspberry leaf with no rust, mosaic, or cane-blight symptoms."
+    ],
+    "prevention": [
+      "Prune out spent fruiting canes after harvest to improve airflow.",
+      "Keep rows weed-free and water at the root zone."
+    ],
+    "treatment": [
+      "No treatment required."
+    ],
+    "references": [
+      "https://extension.umn.edu/fruit/growing-raspberries-home-garden"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Soybean___healthy",
+    "plant": "Soybean",
+    "disease": null,
+    "is_healthy": true,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Healthy green soybean leaf with no pustules, blight, or mosaic mottling."
+    ],
+    "prevention": [
+      "Use certified seed, rotate with non-legume crops, and scout for pests and foliar diseases."
+    ],
+    "treatment": [
+      "No treatment required."
+    ],
+    "references": [
+      "https://extension.umn.edu/crop-production/soybean"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Squash___Powdery_mildew",
+    "plant": "Squash",
+    "disease": "Powdery Mildew",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "White, powdery spots on upper and lower leaf surfaces and stems.",
+      "Infected leaves eventually turn yellow, dry out, and die prematurely."
+    ],
+    "prevention": [
+      "Plant powdery mildew-resistant squash varieties.",
+      "Space plants well for airflow and provide full sunlight."
+    ],
+    "treatment": [
+      "Remove severely infected older leaves.",
+      "Consult local gardening/extension guides for approved sulfur, potassium bicarbonate, or horticultural oil sprays."
+    ],
+    "references": [
+      "https://extension.umn.edu/disease-management/powdery-mildew-cucurbits"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Strawberry___Leaf_scorch",
+    "plant": "Strawberry",
+    "disease": "Leaf Scorch",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Small, irregular dark purple to reddish spots scattered over the upper leaf surface.",
+      "Spots coalesce, causing leaves to dry up and look 'scorched' at the margins."
+    ],
+    "prevention": [
+      "Plant resistant strawberry cultivars in well-drained soil with full sun.",
+      "Use drip irrigation and renovate beds after harvest."
+    ],
+    "treatment": [
+      "Remove and destroy badly infected leaves to reduce spore load.",
+      "Check with a local extension service for approved fungicide options if disease is severe."
+    ],
+    "references": [
+      "https://extension.umn.edu/plant-diseases/strawberry-leaf-diseases"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Strawberry___healthy",
+    "plant": "Strawberry",
+    "disease": null,
+    "is_healthy": true,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Healthy green strawberry leaf without purple scorch spots."
+    ],
+    "prevention": [
+      "Mulch with clean straw, avoid overhead watering, and remove old leaves after harvest."
+    ],
+    "treatment": [
+      "No treatment required."
+    ],
+    "references": [
+      "https://extension.umn.edu/fruit/growing-strawberries-home-garden"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Tomato___Bacterial_spot",
+    "plant": "Tomato",
+    "disease": "Bacterial Spot",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Small, dark, water-soaked spots on leaves that may have yellow halos.",
+      "Leaves can turn yellow and drop, and raised scabby spots may appear on fruit."
+    ],
+    "prevention": [
+      "Use disease-free seeds/transplants and rotate away from solanaceous crops.",
+      "Avoid overhead watering and handling wet plants."
+    ],
+    "treatment": [
+      "Prune out infected lower leaves and sanitize stakes/tools.",
+      "Consult local agricultural extension advice for approved copper-based bactericides."
+    ],
+    "references": [
+      "https://extension.umn.edu/disease-management/bacterial-spot-tomato-and-pepper"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Tomato___Early_blight",
+    "plant": "Tomato",
+    "disease": "Early Blight",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Brown-to-black spots with concentric target-like rings on older lower leaves.",
+      "Surrounding tissue turns yellow and leaves drop progressively upward."
+    ],
+    "prevention": [
+      "Mulch soil to prevent rain splash, stake plants for airflow, and rotate crops.",
+      "Water at the base of the plant."
+    ],
+    "treatment": [
+      "Remove infected lower leaves promptly and discard away from the garden.",
+      "Consult local extension guidance for protectant fungicides when weather favors spread."
+    ],
+    "references": [
+      "https://extension.umn.edu/disease-management/early-blight-tomato-and-potato"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Tomato___Late_blight",
+    "plant": "Tomato",
+    "disease": "Late Blight",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Large, irregular greenish-black water-soaked patches on leaves and stems.",
+      "White downy fungal-like growth on leaf undersides during cool, wet weather."
+    ],
+    "prevention": [
+      "Choose resistant tomato varieties and ensure wide spacing for rapid drying.",
+      "Avoid overhead irrigation and remove volunteer potato/tomato plants."
+    ],
+    "treatment": [
+      "Remove and bag infected plants or parts immediately—do not compost.",
+      "Contact a local agricultural extension officer for urgent management recommendations."
+    ],
+    "references": [
+      "https://extension.umn.edu/disease-management/late-blight"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Tomato___Leaf_Mold",
+    "plant": "Tomato",
+    "disease": "Leaf Mold",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Pale green or yellowish spots on the upper leaf surface.",
+      "Olive-green to velvety brown mold patches on the corresponding underside."
+    ],
+    "prevention": [
+      "Improve ventilation (especially in greenhouses/polyhouses) to keep humidity below 85%.",
+      "Use resistant cultivars and water at the soil level."
+    ],
+    "treatment": [
+      "Remove infected lower leaves and increase airflow.",
+      "Consult local extension resources for approved fungicides if greenhouse humidity cannot be reduced."
+    ],
+    "references": [
+      "https://extension.umn.edu/disease-management/tomato-leaf-mold"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Tomato___Septoria_leaf_spot",
+    "plant": "Tomato",
+    "disease": "Septoria Leaf Spot",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Numerous small circular spots with dark brown borders and tan/gray centers.",
+      "Tiny black specks (pycnidia) may be visible in the center of older spots."
+    ],
+    "prevention": [
+      "Mulch beneath plants, stake vines, and rotate out of tomatoes for 2-3 years.",
+      "Remove crop debris at season end."
+    ],
+    "treatment": [
+      "Trim off infected lower leaves using clean tools.",
+      "Seek local extension advice for appropriate preventative fungicides during wet seasons."
+    ],
+    "references": [
+      "https://extension.umn.edu/disease-management/septoria-leaf-spot-tomato"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Tomato___Spider_mites Two-spotted_spider_mite",
+    "plant": "Tomato",
+    "disease": "Two-Spotted Spider Mite Damage",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Fine yellow or white stippling (tiny dots) on upper leaf surfaces.",
+      "Bronzing of leaves and fine silk webbing on undersides in heavy infestations."
+    ],
+    "prevention": [
+      "Keep plants well-watered (drought stress worsens mite outbreaks) and avoid dusty conditions.",
+      "Encourage natural predators like predatory mites."
+    ],
+    "treatment": [
+      "Spray leaf undersides with a strong stream of water to dislodge mites, or prune heavily infested leaves.",
+      "Consult local extension guidance on insecticidal soaps, horticultural oils, or miticides."
+    ],
+    "references": [
+      "https://ipm.ucanr.edu/PMG/PESTNOTES/pn7405.html"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Tomato___Target_Spot",
+    "plant": "Tomato",
+    "disease": "Target Spot",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Small brown lesions that enlarge with concentric rings and yellow halos.",
+      "Can cause rapid defoliation starting from the lower canopy."
+    ],
+    "prevention": [
+      "Improve airflow through pruning and spacing; avoid overhead watering.",
+      "Rotate crops and remove post-harvest plant debris."
+    ],
+    "treatment": [
+      "Remove affected lower leaves early.",
+      "Consult a local agricultural advisor for suitable fungicide options if infection spreads."
+    ],
+    "references": [
+      "https://ipm.ucanr.edu/agriculture/tomato/target-spot/"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "plant": "Tomato",
+    "disease": "Tomato Yellow Leaf Curl Virus (TYLCV)",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Upward curling and cupping of leaves with yellowing along leaf margins.",
+      "Stunted plant growth and severely reduced fruit set."
+    ],
+    "prevention": [
+      "Plant TYLCV-resistant tomato varieties and use fine-mesh insect netting in nurseries.",
+      "Control whitefly vectors and remove weed hosts around fields."
+    ],
+    "treatment": [
+      "There is no chemical cure for viral infections; uproot and destroy infected plants early to protect healthy ones.",
+      "Consult local agricultural extension for whitefly management."
+    ],
+    "references": [
+      "https://ipm.ucanr.edu/agriculture/tomato/tomato-yellow-leaf-curl/"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Tomato___Tomato_mosaic_virus",
+    "plant": "Tomato",
+    "disease": "Tomato Mosaic Virus (ToMV)",
+    "is_healthy": false,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Light and dark green mottled (mosaic) pattern on leaves.",
+      "Leaves may become narrow, fern-like, or distorted."
+    ],
+    "prevention": [
+      "Use resistant varieties and certified virus-free seed.",
+      "Wash hands and sanitize tools regularly, as the virus spreads easily by touch."
+    ],
+    "treatment": [
+      "Infected plants cannot be cured; remove and dispose of them (do not compost).",
+      "Sanitize stakes, cages, and hands before touching healthy plants."
+    ],
+    "references": [
+      "https://extension.umn.edu/disease-management/tomato-viruses"
+    ],
+    "last_reviewed": "2026-11-28"
+  },
+  {
+    "id": "Tomato___healthy",
+    "plant": "Tomato",
+    "disease": null,
+    "is_healthy": true,
+    "plant_part": "leaf",
+    "symptoms": [
+      "Healthy green tomato leaf with no spots, curling, or mosaic mottling."
+    ],
+    "prevention": [
+      "Water consistently at the root zone, mulch soil, and prune lower suckers for airflow.",
+      "Scout weekly for early blight, mites, or whiteflies."
+    ],
+    "treatment": [
+      "No treatment required."
+    ],
+    "references": [
+      "https://extension.umn.edu/vegetables/growing-tomatoes"
+    ],
+    "last_reviewed": "2026-11-28"
+  }
+]

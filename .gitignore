@@ -1,0 +1,27 @@
+# Python / Backend
+Backend/venv/
+Backend/.env
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Environment secrets (keep .env.example tracked)
+.env
+.env.local
+Frontend/.env
+Frontend/.env.local
+
+# Frontend
+Frontend/node_modules/
+Frontend/dist/
+Frontend/build/
+
+# Datasets & logs
+ml/dataset/
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
