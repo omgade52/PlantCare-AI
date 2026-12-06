@@ -71,38 +71,69 @@ Plant_Diases_prediction/
 
 ---
 
-## Quick Start (Local Development)
+## Quick Start for Friends (Run Locally on Any Laptop)
 
-### 1. Configure Environment
-Copy `.env.example` to `.env` in the project root:
+Follow these 4 simple steps to run **PlantCare AI** on your laptop.
+
+### Prerequisites
+- **Python 3.10+** ([python.org](https://www.python.org/downloads/))
+- **Node.js 18+** ([nodejs.org](https://nodejs.org/))
+- **Git** ([git-scm.com](https://git-scm.com/))
+
+### Step 1: Download the Project
+```bash
+git clone <YOUR_GITHUB_REPO_URL>
+cd Plant_Diases_prediction
+```
+*(Or click **Code → Download ZIP** on GitHub, extract it, and open a terminal inside the folder.)*
+
+### Step 2: Set Up Environment File (Optional for AI Chat)
+The app works out of the box without an API key (using local grounded mode). To enable live Gemini or Groq AI chat, copy `.env.example` to `.env` and paste a free key:
+
+**Windows (PowerShell):**
 ```powershell
 Copy-Item .env.example .env
 ```
-To enable live conversational AI (optional — local grounded mode works without a key), set in `.env`:
+**Mac / Linux:**
+```bash
+cp .env.example .env
+```
+Then edit `.env`:
 ```env
 LLM_PROVIDER=gemini   # or groq
-LLM_API_KEY=your_api_key_here
+LLM_API_KEY=your_free_api_key_here
 ```
 
-### 2. Backend Setup
-```powershell
-cd Backend
-python -m venv venv
-.\venv\Scripts\pip.exe install -r requirements.txt
-```
+### Step 3: Install Dependencies (First Time Only)
 
-### 3. Frontend Setup
+**Windows (PowerShell):**
 ```powershell
+python -m venv Backend\venv
+.\Backend\venv\Scripts\pip.exe install -r Backend\requirements.txt
 npm --prefix Frontend install
 ```
 
-### 4. Run Both Servers at Once (Windows PowerShell)
-From the project root:
+**Mac / Linux:**
+```bash
+python3 -m venv Backend/venv
+./Backend/venv/bin/pip install -r Backend/requirements.txt
+npm --prefix Frontend install
+```
+
+### Step 4: Start the Website
+
+**Windows (PowerShell — 1 Command):**
 ```powershell
 Start-Process powershell -ArgumentList "-NoExit", "-Command", ".\Backend\venv\Scripts\python.exe Backend\run.py"; npm --prefix Frontend run dev
 ```
-- **Website:** http://localhost:5173
-- **Backend API:** http://localhost:5000
+
+**Mac / Linux (2 Terminals):**
+- Terminal 1 (Backend): `./Backend/venv/bin/python Backend/run.py`
+- Terminal 2 (Frontend): `npm --prefix Frontend run dev`
+
+Open **http://localhost:5173** in your browser!
+- **First startup note:** PyTorch loads the `EfficientNetB0` model (`16.5 MB`) and indexes the 112-page FAO PDF once at startup (~3–5 seconds).
+- **Troubleshooting:** If the top-right badge says `Offline`, wait 5 seconds for the backend to finish loading and it will switch to `System Ready` automatically.
 
 ---
 
