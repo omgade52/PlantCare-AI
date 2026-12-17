@@ -1,8 +1,10 @@
 from collections import OrderedDict
 import io
+import json
 import math
 from pathlib import Path
 import re
+import time
 from typing import Any, Dict, List, Optional, Tuple
 
 from pypdf import PdfReader
@@ -24,7 +26,7 @@ def _tokenize(text: str) -> List[str]:
 
 
 class _PdfIndex:
-    """Immutable-style index for a single parsed PDF document."""
+    """In-memory index for a parsed PDF with precomputed TF weights."""
 
     def __init__(self, pdf_name: str, page_count: int, chunks: List[Dict[str, Any]], idf: Dict[str, float]):
         self.pdf_name = pdf_name
@@ -34,24 +36,56 @@ class _PdfIndex:
 
 
 class FarmingPdfChatbot:
-    """RAG chatbot that answers farmer questions grounded in an indexed farming PDF per session."""
+    """RAG chatbot grounded in an indexed farming PDF with disk caching & response TTL cache."""
 
     def __init__(
         self,
         llm_client: LLMClient,
         default_pdf_path: Optional[Path] = None,
         max_sessions: int = 20,
+        cache_ttl_seconds: int = 600,
     ):
         self.llm_client = llm_client
         self.max_sessions = max_sessions
+        self.cache_ttl_seconds = cache_ttl_seconds
         self._default_index: Optional[_PdfIndex] = None
         self._session_indexes: OrderedDict[str, _PdfIndex] = OrderedDict()
+        self._answer_cache: OrderedDict[Tuple[str, str, str], Tuple[float, Dict[str, Any]]] = OrderedDict()
 
         if default_pdf_path and default_pdf_path.exists():
-            self._default_index = self._parse_pdf_bytes(
-                default_pdf_path.read_bytes(),
-                filename=default_pdf_path.name,
-            )
+            self._default_index = self._load_or_build_default_index(default_pdf_path)
+
+    def _load_or_build_default_index(self, pdf_path: Path) -> _PdfIndex:
+        stat = pdf_path.stat()
+        cache_path = pdf_path.with_suffix(".cache.json")
+
+        if cache_path.exists():
+            try:
+                cached = json.loads(cache_path.read_text(encoding="utf-8"))
+                if cached.get("size") == stat.st_size and cached.get("mtime_ns") == stat.st_mtime_ns:
+                    return _PdfIndex(
+                        pdf_name=cached["pdf_name"],
+                        page_count=cached["page_count"],
+                        chunks=cached["chunks"],
+                        idf=cached["idf"],
+                    )
+            except (OSError, ValueError, KeyError):
+                pass
+
+        index = self._parse_pdf_bytes(pdf_path.read_bytes(), filename=pdf_path.name)
+        try:
+            cache_payload = {
+                "size": stat.st_size,
+                "mtime_ns": stat.st_mtime_ns,
+                "pdf_name": index.pdf_name,
+                "page_count": index.page_count,
+                "chunks": index.chunks,
+                "idf": index.idf,
+            }
+            cache_path.write_text(json.dumps(cache_payload), encoding="utf-8")
+        except OSError:
+            pass
+        return index
 
     def _get_index(self, session_id: str = "default") -> Optional[_PdfIndex]:
         sid = (session_id or "default").strip() or "default"
@@ -102,11 +136,16 @@ class FarmingPdfChatbot:
             for chunk_text in self._split_text(cleaned, chunk_size=550, overlap=100):
                 tokens = _tokenize(chunk_text)
                 if tokens:
+                    tf_counts: Dict[str, int] = {}
+                    for tok in tokens:
+                        tf_counts[tok] = tf_counts.get(tok, 0) + 1
+                    tf_weights = {tok: 1.0 + math.log(cnt) for tok, cnt in tf_counts.items()}
                     extracted_chunks.append(
                         {
                             "page": page_idx,
                             "text": chunk_text,
-                            "tokens": tokens,
+                            "tf": tf_weights,
+                            "norm": math.sqrt(len(tokens)) + 1.0,
                         }
                     )
 
@@ -146,7 +185,7 @@ class FarmingPdfChatbot:
         doc_freq: Dict[str, int] = {}
         n_docs = len(chunks)
         for chunk in chunks:
-            for tok in set(chunk["tokens"]):
+            for tok in chunk["tf"]:
                 doc_freq[tok] = doc_freq.get(tok, 0) + 1
         return {
             tok: math.log((n_docs + 1) / (df + 1)) + 1.0
@@ -159,25 +198,37 @@ class FarmingPdfChatbot:
         if not q_tokens or not index.chunks:
             return []
 
+        idf = index.idf
         scored: List[Tuple[float, Dict[str, Any]]] = []
         for chunk in index.chunks:
-            c_tokens = chunk["tokens"]
-            tf_counts: Dict[str, int] = {}
-            for tok in c_tokens:
-                tf_counts[tok] = tf_counts.get(tok, 0) + 1
-
+            tf_weights = chunk["tf"]
             score = 0.0
             for qt in q_tokens:
-                if qt in tf_counts:
-                    tf = 1.0 + math.log(tf_counts[qt])
-                    score += tf * index.idf.get(qt, 1.0)
-
+                tf = tf_weights.get(qt)
+                if tf is not None:
+                    score += tf * idf.get(qt, 1.0)
             if score > 0:
-                score = score / (math.sqrt(len(c_tokens)) + 1.0)
-                scored.append((score, chunk))
+                scored.append((score / chunk["norm"], chunk))
 
         scored.sort(key=lambda pair: pair[0], reverse=True)
         return scored[:top_k]
+
+    def _get_cached_answer(self, cache_key: Tuple[str, str, str]) -> Optional[Dict[str, Any]]:
+        item = self._answer_cache.get(cache_key)
+        if not item:
+            return None
+        ts, payload = item
+        if time.monotonic() - ts > self.cache_ttl_seconds:
+            self._answer_cache.pop(cache_key, None)
+            return None
+        self._answer_cache.move_to_end(cache_key)
+        return dict(payload)
+
+    def _set_cached_answer(self, cache_key: Tuple[str, str, str], payload: Dict[str, Any]) -> None:
+        self._answer_cache[cache_key] = (time.monotonic(), dict(payload))
+        self._answer_cache.move_to_end(cache_key)
+        while len(self._answer_cache) > 100:
+            self._answer_cache.popitem(last=False)
 
     def ask(
         self,
@@ -209,7 +260,14 @@ class FarmingPdfChatbot:
                 "source": "greeting",
             }
 
-        # Include recent user turn for short follow-up questions
+        # Cache standalone / first-turn questions for instant repeat responses
+        can_cache = not history or len(history) <= 1
+        cache_key = (session_id, index.pdf_name, q_lower)
+        if can_cache:
+            cached = self._get_cached_answer(cache_key)
+            if cached is not None:
+                return cached
+
         retrieval_query = question
         if history and len(_tokenize(question)) <= 3:
             prev_user = [m.get("content", "") for m in reversed(history) if m.get("role") == "user"]
@@ -249,11 +307,14 @@ class FarmingPdfChatbot:
             user_prompt = f"PDF Excerpts ({index.pdf_name}):\n{context_block}\n\nFarmer Question: {question}"
             llm_answer = self.llm_client.chat(system_prompt, user_prompt, history=history)
             if llm_answer:
-                return {
+                result = {
                     "answer": llm_answer,
                     "citations": citations,
                     "source": f"{self.llm_client.provider}_pdf_rag",
                 }
+                if can_cache:
+                    self._set_cached_answer(cache_key, result)
+                return result
 
         top_text = matches[0][1]["text"]
         pages_str = ", ".join(f"Page {c['page']}" for c in citations)
@@ -261,8 +322,11 @@ class FarmingPdfChatbot:
         if len(matches) > 1 and matches[1][1]["page"] != matches[0][1]["page"]:
             answer_parts.append(f"Related guidance (Page {matches[1][1]['page']}): {matches[1][1]['text']}")
 
-        return {
+        result = {
             "answer": "\n\n".join(answer_parts),
             "citations": citations,
             "source": "local_pdf_rag",
         }
+        if can_cache:
+            self._set_cached_answer(cache_key, result)
+        return result

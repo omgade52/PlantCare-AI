@@ -49,11 +49,10 @@ class PredictionService:
 
     def predict_image(self, image_bytes: bytes, filename: str = "") -> Dict[str, Any]:
         started = perf_counter()
-        tensor = self.image_processor.preprocess_bytes(image_bytes, filename=filename)
-        quality = self.image_processor.assess_image_quality(image_bytes)
+        tensor, quality, rgb_image = self.image_processor.preprocess_and_assess(image_bytes, filename=filename)
         if hasattr(self.classifier, "predict_with_gradcam"):
             top_predictions, gradcam_image = self.classifier.predict_with_gradcam(
-                tensor, original_image_bytes=image_bytes, top_k=3
+                tensor, original_rgb_image=rgb_image, top_k=3
             )
         else:
             top_predictions = self.classifier.predict(tensor, top_k=3)

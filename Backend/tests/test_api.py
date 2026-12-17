@@ -65,7 +65,9 @@ class PlantCareApiTests(unittest.TestCase):
         self.assertIn("prediction", data)
         self.assertEqual(len(data["top_predictions"]), 3)
         self.assertIn("gradcam_image", data)
-        self.assertTrue(data["gradcam_image"].startswith("data:image/png;base64,"))
+        self.assertTrue(
+            data["gradcam_image"].startswith(("data:image/jpeg;base64,", "data:image/png;base64,"))
+        )
         self.assertIn("uncertainty_reason", data)
         self.assertIn("confidence_margin", data["meta"])
         self.assertIn("normalized_entropy", data["meta"])

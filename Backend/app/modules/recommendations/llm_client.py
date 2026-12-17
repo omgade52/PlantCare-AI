@@ -1,20 +1,54 @@
+import http.client
 import json
+import threading
 from typing import Dict, List, Optional
-import urllib.error
-import urllib.request
 
 
 class LLMClient:
-    """Lightweight adapter for free-tier LLM APIs (Groq or Google Gemini)."""
+    """Lightweight adapter for free-tier LLM APIs (Groq or Google Gemini) with HTTP keep-alive."""
 
     def __init__(self, provider: str = "none", api_key: str = "", model: str = ""):
         self.provider = (provider or "none").strip().lower()
         self.api_key = (api_key or "").strip()
         self.model = (model or "").strip()
+        self._lock = threading.Lock()
+        self._conns: Dict[str, http.client.HTTPSConnection] = {}
 
     @property
     def is_configured(self) -> bool:
         return self.provider in ("groq", "gemini") and bool(self.api_key)
+
+    def _post_json(
+        self,
+        host: str,
+        path: str,
+        payload_bytes: bytes,
+        headers: Dict[str, str],
+        timeout: int = 25,
+    ) -> Optional[Dict]:
+        """Send an HTTPS POST reusing a keep-alive connection, retrying once on stale socket."""
+        with self._lock:
+            for attempt in range(2):
+                conn = self._conns.get(host)
+                if conn is None:
+                    conn = http.client.HTTPSConnection(host, timeout=timeout)
+                    self._conns[host] = conn
+                try:
+                    conn.request("POST", path, body=payload_bytes, headers=headers)
+                    resp = conn.getresponse()
+                    raw = resp.read()
+                    if resp.status != 200:
+                        return None
+                    return json.loads(raw.decode("utf-8"))
+                except (http.client.HTTPException, OSError, TimeoutError, ValueError):
+                    try:
+                        conn.close()
+                    except Exception:
+                        pass
+                    self._conns.pop(host, None)
+                    if attempt == 1:
+                        return None
+        return None
 
     def chat(
         self,
@@ -59,20 +93,21 @@ class LLMClient:
             }
         ).encode("utf-8")
 
-        req = urllib.request.Request(
-            "https://api.groq.com/openai/v1/chat/completions",
-            data=payload,
+        data = self._post_json(
+            host="api.groq.com",
+            path="/openai/v1/chat/completions",
+            payload_bytes=payload,
             headers={
                 "Content-Type": "application/json",
                 "Authorization": f"Bearer {self.api_key}",
+                "Connection": "keep-alive",
             },
-            method="POST",
         )
+        if not data:
+            return None
         try:
-            with urllib.request.urlopen(req, timeout=25) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                return data["choices"][0]["message"]["content"].strip()
-        except (urllib.error.URLError, KeyError, IndexError, TimeoutError, ValueError):
+            return data["choices"][0]["message"]["content"].strip()
+        except (KeyError, IndexError, TypeError):
             return None
 
     def _call_gemini(
@@ -84,10 +119,7 @@ class LLMClient:
         max_tokens: int,
     ) -> Optional[str]:
         model_name = self.model or "gemini-3.8-flash"
-        url = (
-            f"https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{model_name}:generateContent?key={self.api_key}"
-        )
+        path = f"/v1beta/models/{model_name}:generateContent?key={self.api_key}"
 
         contents = []
         for item in history[-6:]:
@@ -108,15 +140,18 @@ class LLMClient:
             }
         ).encode("utf-8")
 
-        req = urllib.request.Request(
-            url,
-            data=payload,
-            headers={"Content-Type": "application/json"},
-            method="POST",
+        data = self._post_json(
+            host="generativelanguage.googleapis.com",
+            path=path,
+            payload_bytes=payload,
+            headers={
+                "Content-Type": "application/json",
+                "Connection": "keep-alive",
+            },
         )
+        if not data:
+            return None
         try:
-            with urllib.request.urlopen(req, timeout=25) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                return data["candidates"][0]["content"]["parts"][0]["text"].strip()
-        except (urllib.error.URLError, KeyError, IndexError, TimeoutError, ValueError):
+            return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+        except (KeyError, IndexError, TypeError):
             return None

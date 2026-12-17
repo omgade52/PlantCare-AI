@@ -66,11 +66,8 @@ class GroundedExplainer(RecommendationAdapter):
                 "source": "rule_based_fallback",
             }
 
-        if self.llm_client.is_configured:
-            llm_text = self._try_llm_explain(plant, disease, is_healthy, confidence, knowledge_record)
-            if llm_text:
-                return {"summary": llm_text, "source": f"{self.llm_client.provider}_grounded"}
-
+        # Fast, deterministic verified summary on /predict (keeps scan latency < 300ms;
+        # live Gemini/Groq conversational AI is used on both chatbots).
         return {
             "summary": self._build_deterministic_summary(plant, disease, is_healthy, confidence, knowledge_record),
             "source": "verified_knowledge_summary",

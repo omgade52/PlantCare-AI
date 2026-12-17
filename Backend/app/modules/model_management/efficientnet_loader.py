@@ -82,9 +82,10 @@ class EfficientNetB0Classifier(BaseDiseaseClassifier):
         self,
         input_tensor: torch.Tensor,
         original_image_bytes: Optional[bytes] = None,
+        original_rgb_image: Optional[Image.Image] = None,
         top_k: int = 3,
     ) -> tuple[List[ClassPrediction], Optional[str]]:
-        """Run inference and generate a base64 PNG Grad-CAM attention overlay."""
+        """Run inference and generate a base64 JPEG Grad-CAM attention overlay."""
         if self.model is None:
             raise RuntimeError("Model is not loaded. Call load() before predict().")
 
@@ -120,7 +121,7 @@ class EfficientNetB0Classifier(BaseDiseaseClassifier):
                 )
 
             gradcam_uri = None
-            if original_image_bytes and activations and gradients:
+            if (original_rgb_image is not None or original_image_bytes) and activations and gradients:
                 act = activations[0][0]  # (C, H, W)
                 grad = gradients[0][0]   # (C, H, W)
                 weights = grad.mean(dim=(1, 2), keepdim=True)
@@ -128,7 +129,11 @@ class EfficientNetB0Classifier(BaseDiseaseClassifier):
                 cam_np = cam.cpu().numpy()
                 if cam_np.max() > 0:
                     cam_np = (cam_np - cam_np.min()) / (cam_np.max() - cam_np.min() + 1e-8)
-                gradcam_uri = self._render_heatmap_overlay(original_image_bytes, cam_np)
+                gradcam_uri = self._render_heatmap_overlay(
+                    cam_np,
+                    image_bytes=original_image_bytes,
+                    rgb_image=original_rgb_image,
+                )
 
             return results, gradcam_uri
         finally:
@@ -147,16 +152,23 @@ class EfficientNetB0Classifier(BaseDiseaseClassifier):
         return round(float(entropy / max_entropy), 6)
 
     @staticmethod
-    def _render_heatmap_overlay(image_bytes: bytes, cam_np: np.ndarray) -> str:
-        with Image.open(io.BytesIO(image_bytes)) as img:
-            base = ImageOps.exif_transpose(img).convert("RGB")
+    def _render_heatmap_overlay(
+        cam_np: np.ndarray,
+        image_bytes: Optional[bytes] = None,
+        rgb_image: Optional[Image.Image] = None,
+    ) -> str:
+        if rgb_image is not None:
+            base = rgb_image
+        else:
+            with Image.open(io.BytesIO(image_bytes)) as img:
+                base = ImageOps.exif_transpose(img).convert("RGB")
+
+        w, h = base.size
+        max_dim = 420
+        if max(w, h) > max_dim:
+            scale = max_dim / max(w, h)
+            base = base.resize((int(w * scale), int(h * scale)), Image.Resampling.BILINEAR)
             w, h = base.size
-            # Cap preview width/height for fast JSON transfer
-            max_dim = 480
-            if max(w, h) > max_dim:
-                scale = max_dim / max(w, h)
-                base = base.resize((int(w * scale), int(h * scale)), Image.Resampling.BILINEAR)
-                w, h = base.size
 
         cam_img = Image.fromarray(np.uint8(cam_np * 255)).resize((w, h), Image.Resampling.BILINEAR)
         heat = np.asarray(cam_img, dtype=np.float32) / 255.0
@@ -172,9 +184,9 @@ class EfficientNetB0Classifier(BaseDiseaseClassifier):
         base_np = np.asarray(base, dtype=np.float32)
         blended = np.clip((1.0 - alpha) * base_np + alpha * heatmap_rgb, 0, 255).astype(np.uint8)
         out_buf = io.BytesIO()
-        Image.fromarray(blended).save(out_buf, format="PNG", optimize=True)
+        Image.fromarray(blended).save(out_buf, format="JPEG", quality=88)
         b64 = base64.b64encode(out_buf.getvalue()).decode("ascii")
-        return f"data:image/png;base64,{b64}"
+        return f"data:image/jpeg;base64,{b64}"
 
     def metadata(self) -> Dict[str, Any]:
         return dict(self._meta)

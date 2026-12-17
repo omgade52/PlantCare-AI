@@ -60,14 +60,24 @@ export async function predictLeafDisease(file) {
   return parseJsonResponse(res, 'Prediction failed');
 }
 
+let _diseasesCache = null;
+
 export async function fetchDiseases({ plant = '', healthy = '' } = {}) {
+  if (!plant && healthy === '' && _diseasesCache) {
+    return _diseasesCache;
+  }
+
   const params = new URLSearchParams();
   if (plant) params.set('plant', plant);
   if (healthy !== '') params.set('healthy', healthy);
 
   const qs = params.toString();
   const res = await fetchWithTimeout(apiUrl(`/api/v1/diseases${qs ? `?${qs}` : ''}`), {}, 15000);
-  return parseJsonResponse(res, 'Failed to load disease catalog');
+  const data = await parseJsonResponse(res, 'Failed to load disease catalog');
+  if (!plant && healthy === '') {
+    _diseasesCache = data;
+  }
+  return data;
 }
 
 export async function fetchFarmingChatStatus() {
