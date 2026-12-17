@@ -52,8 +52,8 @@ class ImageProcessor:
             allowed = ", ".join(sorted(self.allowed_extensions))
             raise ImageValidationError(f"Unsupported file type '.{ext}'. Allowed types: {allowed}.")
 
-    def preprocess_bytes(self, image_bytes: bytes, filename: str = "") -> torch.Tensor:
-        """Validate raw image bytes, decode to RGB, and return a (1, C, H, W) tensor."""
+    def preprocess_and_assess(self, image_bytes: bytes, filename: str = "") -> Tuple[torch.Tensor, Dict[str, float], Image.Image]:
+        """Decode image once, validate, compute quality metrics, and return (tensor, quality, rgb_image)."""
         if filename:
             self.validate_filename(filename)
 
@@ -62,34 +62,36 @@ class ImageProcessor:
 
         try:
             with Image.open(io.BytesIO(image_bytes)) as img:
-                img.verify()
+                img.load()
+                rgb = ImageOps.exif_transpose(img)
+                if rgb.mode != self.color_mode:
+                    rgb = rgb.convert(self.color_mode)
 
-            with Image.open(io.BytesIO(image_bytes)) as img:
-                img = ImageOps.exif_transpose(img)
-                if img.mode != self.color_mode:
-                    img = img.convert(self.color_mode)
-                tensor = self.transform(img).unsqueeze(0)
-                return tensor
+            tensor = self.transform(rgb).unsqueeze(0)
+            quality = self._assess_rgb_image(rgb)
+            return tensor, quality, rgb
         except UnidentifiedImageError as exc:
             raise ImageValidationError("Invalid or corrupted image file. Please upload a valid leaf photo.") from exc
         except OSError as exc:
             raise ImageValidationError("Could not decode image file. Please try another image.") from exc
 
-    @staticmethod
-    def assess_image_quality(image_bytes: bytes) -> Dict[str, float]:
-        """Compute lightweight image detail and foliage-color ratios for OOD/blur checks."""
-        with Image.open(io.BytesIO(image_bytes)) as img:
-            rgb = ImageOps.exif_transpose(img).convert("RGB").resize((128, 128), Image.Resampling.BILINEAR)
-            arr = np.asarray(rgb, dtype=np.float32)
+    def preprocess_bytes(self, image_bytes: bytes, filename: str = "") -> torch.Tensor:
+        """Validate raw image bytes, decode to RGB, and return a (1, C, H, W) tensor."""
+        tensor, _quality, _rgb = self.preprocess_and_assess(image_bytes, filename=filename)
+        return tensor
 
-        # Detail / blur proxy using horizontal + vertical gradient magnitude
+    @staticmethod
+    def _assess_rgb_image(rgb_image: Image.Image) -> Dict[str, float]:
+        """Compute lightweight image detail and foliage-color ratios from an already-decoded RGB image."""
+        small = rgb_image.resize((128, 128), Image.Resampling.BILINEAR)
+        arr = np.asarray(small, dtype=np.float32)
+
         gray = 0.299 * arr[:, :, 0] + 0.587 * arr[:, :, 1] + 0.114 * arr[:, :, 2]
         gx = np.abs(np.diff(gray, axis=1)).mean()
         gy = np.abs(np.diff(gray, axis=0)).mean()
         edge_detail = float(gx + gy)
         pixel_std = float(gray.std())
 
-        # Foliage color heuristic: green/olive/yellow-green or warm brown/tan leaf lesion tones
         r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
         green_foliage = (g > r * 0.90) & (g > b * 1.05) & (g > 35.0)
         brown_yellow_lesion = (r > b * 1.15) & (g > b * 1.02) & (r > 50.0) & (r - b > 15.0)
@@ -100,3 +102,10 @@ class ImageProcessor:
             "pixel_std": round(pixel_std, 3),
             "foliage_ratio": round(foliage_ratio, 4),
         }
+
+    @staticmethod
+    def assess_image_quality(image_bytes: bytes) -> Dict[str, float]:
+        """Compute lightweight image detail and foliage-color ratios from raw image bytes."""
+        with Image.open(io.BytesIO(image_bytes)) as img:
+            rgb = ImageOps.exif_transpose(img).convert("RGB")
+        return ImageProcessor._assess_rgb_image(rgb)

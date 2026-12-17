@@ -52,24 +52,36 @@ export default function App() {
 
   useEffect(() => {
     let active = true;
+    let timerId = null;
+    let failCount = 0;
+
+    const scheduleNext = (delayMs) => {
+      if (!active) return;
+      timerId = setTimeout(checkHealth, delayMs);
+    };
+
     const checkHealth = () => {
       fetchHealth()
         .then(() => {
-          if (active) setApiStatus('ok');
+          if (!active) return;
+          failCount = 0;
+          setApiStatus('ok');
+          scheduleNext(20000);
         })
         .catch(() => {
-          if (active) setApiStatus('offline');
+          if (!active) return;
+          failCount += 1;
+          setApiStatus('offline');
+          const retryMs = failCount === 1 ? 2000 : failCount === 2 ? 4000 : 10000;
+          scheduleNext(retryMs);
         });
     };
 
     checkHealth();
-    const interval = setInterval(() => {
-      if (active) checkHealth();
-    }, 12000);
 
     return () => {
       active = false;
-      clearInterval(interval);
+      if (timerId) clearTimeout(timerId);
     };
   }, []);
 

@@ -1,5 +1,7 @@
+from collections import OrderedDict
 import json
-from typing import Any, Dict, List, Optional
+import time
+from typing import Any, Dict, List, Optional, Tuple
 
 from ..disease_knowledge.repository import DiseaseKnowledgeRepository
 from ..recommendations.llm_client import LLMClient
@@ -8,9 +10,33 @@ from ..recommendations.llm_client import LLMClient
 class PredictionChatbot:
     """Conversational assistant scoped to a specific leaf disease prediction."""
 
-    def __init__(self, knowledge_repo: DiseaseKnowledgeRepository, llm_client: LLMClient):
+    def __init__(
+        self,
+        knowledge_repo: DiseaseKnowledgeRepository,
+        llm_client: LLMClient,
+        cache_ttl_seconds: int = 600,
+    ):
         self.knowledge_repo = knowledge_repo
         self.llm_client = llm_client
+        self.cache_ttl_seconds = cache_ttl_seconds
+        self._answer_cache: OrderedDict[Tuple[str, bool, str], Tuple[float, Dict[str, Any]]] = OrderedDict()
+
+    def _get_cached(self, key: Tuple[str, bool, str]) -> Optional[Dict[str, Any]]:
+        item = self._answer_cache.get(key)
+        if not item:
+            return None
+        ts, payload = item
+        if time.monotonic() - ts > self.cache_ttl_seconds:
+            self._answer_cache.pop(key, None)
+            return None
+        self._answer_cache.move_to_end(key)
+        return dict(payload)
+
+    def _set_cached(self, key: Tuple[str, bool, str], payload: Dict[str, Any]) -> None:
+        self._answer_cache[key] = (time.monotonic(), dict(payload))
+        self._answer_cache.move_to_end(key)
+        while len(self._answer_cache) > 100:
+            self._answer_cache.popitem(last=False)
 
     def ask(
         self,
@@ -22,14 +48,20 @@ class PredictionChatbot:
         if not question:
             raise ValueError("Please enter a question about the prediction.")
 
-        class_id = prediction_context.get("class_id", "")
-        plant = prediction_context.get("plant", "Unknown plant")
+        if not isinstance(prediction_context, dict):
+            raise ValueError("Invalid 'prediction_context' object.")
+
+        class_id = str(prediction_context.get("class_id") or "")
+        plant = str(prediction_context.get("plant") or "Unknown plant")
         disease = prediction_context.get("disease")
         is_healthy = bool(prediction_context.get("is_healthy", False))
-        confidence = float(prediction_context.get("confidence", 0.0))
+        try:
+            raw_conf = prediction_context.get("confidence", 0.0)
+            confidence = float(0.0 if raw_conf is None else raw_conf)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("Invalid 'confidence' value in prediction_context.") from exc
         is_uncertain = bool(prediction_context.get("is_uncertain", False))
-
-        record = self.knowledge_repo.get_by_class_id(class_id) if class_id else None
+        safe_history = [m for m in history if isinstance(m, dict)] if isinstance(history, list) else []
 
         if is_uncertain:
             return {
@@ -40,6 +72,15 @@ class PredictionChatbot:
                 ),
                 "source": "safety_guard",
             }
+
+        can_cache = bool(class_id) and len(safe_history) <= 1
+        cache_key = (class_id, is_healthy, question.lower().strip(" ?!."))
+        if can_cache:
+            cached = self._get_cached(cache_key)
+            if cached is not None:
+                return cached
+
+        record = self.knowledge_repo.get_by_class_id(class_id) if class_id else None
 
         if self.llm_client.is_configured and record:
             facts = {
@@ -59,12 +100,18 @@ class PredictionChatbot:
             user_prompt = f"Verified Scan Facts:\n{json.dumps(facts, indent=2)}\n\nUser Question: {question}"
             llm_answer = self.llm_client.chat(system_prompt, user_prompt, history=history)
             if llm_answer:
-                return {"answer": llm_answer, "source": f"{self.llm_client.provider}_prediction_chat"}
+                result = {"answer": llm_answer, "source": f"{self.llm_client.provider}_prediction_chat"}
+                if can_cache:
+                    self._set_cached(cache_key, result)
+                return result
 
-        return {
+        result = {
             "answer": self._deterministic_answer(question, plant, disease, is_healthy, confidence, record),
             "source": "verified_knowledge_chat",
         }
+        if can_cache:
+            self._set_cached(cache_key, result)
+        return result
 
     @staticmethod
     def _deterministic_answer(

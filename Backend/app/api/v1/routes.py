@@ -25,6 +25,10 @@ def _check_rate_limit() -> tuple[bool, int]:
     cutoff = now - 60.0
     while bucket and bucket[0] < cutoff:
         bucket.popleft()
+    if len(_RATE_BUCKETS) > 1000:
+        stale_ips = [ip for ip, b in _RATE_BUCKETS.items() if not b or b[-1] < cutoff]
+        for ip in stale_ips:
+            _RATE_BUCKETS.pop(ip, None)
     if len(bucket) >= limit:
         retry_after = max(1, int(60 - (now - bucket[0])))
         return False, retry_after
@@ -161,7 +165,9 @@ def ask_farming_chatbot():
             429,
         )
 
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        data = {}
     question = data.get("question", "")
     history = data.get("history", [])
     chatbot = current_app.extensions["farming_chatbot"]
@@ -181,9 +187,13 @@ def ask_prediction_chatbot():
             429,
         )
 
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        data = {}
     question = data.get("question", "")
-    prediction_context = data.get("prediction_context") or {}
+    prediction_context = data.get("prediction_context")
+    if prediction_context is None:
+        prediction_context = {}
     history = data.get("history", [])
     chatbot = current_app.extensions["prediction_chatbot"]
     try:

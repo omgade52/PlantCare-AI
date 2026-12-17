@@ -20,6 +20,7 @@ Frontend/build/
 # Datasets & logs
 ml/dataset/
 *.log
+Backend/app/data/*.cache.json
 
 # OS / Editor
 .DS_Store

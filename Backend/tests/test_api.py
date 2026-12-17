@@ -65,7 +65,9 @@ class PlantCareApiTests(unittest.TestCase):
         self.assertIn("prediction", data)
         self.assertEqual(len(data["top_predictions"]), 3)
         self.assertIn("gradcam_image", data)
-        self.assertTrue(data["gradcam_image"].startswith("data:image/png;base64,"))
+        self.assertTrue(
+            data["gradcam_image"].startswith(("data:image/jpeg;base64,", "data:image/png;base64,"))
+        )
         self.assertIn("uncertainty_reason", data)
         self.assertIn("confidence_margin", data["meta"])
         self.assertIn("normalized_entropy", data["meta"])
@@ -113,6 +115,26 @@ class PlantCareApiTests(unittest.TestCase):
         self.assertIn("answer", data)
         ans_lower = data["answer"].lower()
         self.assertTrue("tomato" in ans_lower or "early blight" in ans_lower)
+
+    def test_malformed_chat_payloads_never_500(self):
+        r1 = self.client.post(
+            "/api/v1/chat/farming",
+            json={"question": "What about monsoon?", "history": [123, None]},
+        )
+        self.assertIn(r1.status_code, (200, 400))
+
+        r2 = self.client.post(
+            "/api/v1/chat/prediction",
+            json={
+                "question": "How to treat?",
+                "history": "bad",
+                "prediction_context": {"class_id": "Tomato___Early_blight", "confidence": "not_a_float"},
+            },
+        )
+        self.assertEqual(r2.status_code, 400)
+
+        r3 = self.client.post("/api/v1/chat/farming", json=["not", "a", "dict"])
+        self.assertEqual(r3.status_code, 400)
 
     def test_predict_uncertain_for_blank_and_non_leaf_images(self):
         # Blank/low-detail image -> blurry_or_low_detail
