@@ -48,12 +48,20 @@ class PredictionChatbot:
         if not question:
             raise ValueError("Please enter a question about the prediction.")
 
-        class_id = prediction_context.get("class_id", "")
-        plant = prediction_context.get("plant", "Unknown plant")
+        if not isinstance(prediction_context, dict):
+            raise ValueError("Invalid 'prediction_context' object.")
+
+        class_id = str(prediction_context.get("class_id") or "")
+        plant = str(prediction_context.get("plant") or "Unknown plant")
         disease = prediction_context.get("disease")
         is_healthy = bool(prediction_context.get("is_healthy", False))
-        confidence = float(prediction_context.get("confidence", 0.0))
+        try:
+            raw_conf = prediction_context.get("confidence", 0.0)
+            confidence = float(0.0 if raw_conf is None else raw_conf)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("Invalid 'confidence' value in prediction_context.") from exc
         is_uncertain = bool(prediction_context.get("is_uncertain", False))
+        safe_history = [m for m in history if isinstance(m, dict)] if isinstance(history, list) else []
 
         if is_uncertain:
             return {
@@ -65,7 +73,7 @@ class PredictionChatbot:
                 "source": "safety_guard",
             }
 
-        can_cache = bool(class_id) and (not history or len(history) <= 1)
+        can_cache = bool(class_id) and len(safe_history) <= 1
         cache_key = (class_id, is_healthy, question.lower().strip(" ?!."))
         if can_cache:
             cached = self._get_cached(cache_key)

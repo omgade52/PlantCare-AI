@@ -114,11 +114,14 @@ class FarmingPdfChatbot:
         sid = (session_id or "default").strip() or "default"
         if sid == "default":
             self._default_index = index
+            self._answer_cache.clear()
         else:
             self._session_indexes[sid] = index
             self._session_indexes.move_to_end(sid)
             while len(self._session_indexes) > self.max_sessions:
                 self._session_indexes.popitem(last=False)
+            for key in [k for k in self._answer_cache if k[0] == sid]:
+                self._answer_cache.pop(key, None)
         return self.status(sid)
 
     def _parse_pdf_bytes(self, pdf_bytes: bytes, filename: str) -> _PdfIndex:
@@ -260,8 +263,10 @@ class FarmingPdfChatbot:
                 "source": "greeting",
             }
 
+        safe_history = [m for m in history if isinstance(m, dict)] if isinstance(history, list) else []
+
         # Cache standalone / first-turn questions for instant repeat responses
-        can_cache = not history or len(history) <= 1
+        can_cache = len(safe_history) <= 1
         cache_key = (session_id, index.pdf_name, q_lower)
         if can_cache:
             cached = self._get_cached_answer(cache_key)
@@ -269,9 +274,9 @@ class FarmingPdfChatbot:
                 return cached
 
         retrieval_query = question
-        if history and len(_tokenize(question)) <= 3:
-            prev_user = [m.get("content", "") for m in reversed(history) if m.get("role") == "user"]
-            if prev_user:
+        if safe_history and len(_tokenize(question)) <= 3:
+            prev_user = [str(m.get("content") or "") for m in reversed(safe_history) if m.get("role") == "user"]
+            if prev_user and prev_user[0].strip():
                 retrieval_query = f"{prev_user[0]} {question}"
 
         matches = self._retrieve(index, retrieval_query, top_k=3)

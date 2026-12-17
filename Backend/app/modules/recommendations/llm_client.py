@@ -1,7 +1,7 @@
 import http.client
 import json
 import threading
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 
 class LLMClient:
@@ -50,6 +50,19 @@ class LLMClient:
                         return None
         return None
 
+    @staticmethod
+    def _sanitize_history(history: Any) -> List[Dict[str, str]]:
+        if not isinstance(history, list):
+            return []
+        cleaned: List[Dict[str, str]] = []
+        for item in history[-6:]:
+            if isinstance(item, dict):
+                content = str(item.get("content") or "").strip()
+                if content:
+                    role = "assistant" if item.get("role") == "assistant" else "user"
+                    cleaned.append({"role": role, "content": content})
+        return cleaned
+
     def chat(
         self,
         system_prompt: str,
@@ -61,10 +74,11 @@ class LLMClient:
         if not self.is_configured:
             return None
 
+        safe_history = self._sanitize_history(history)
         if self.provider == "groq":
-            return self._call_groq(system_prompt, user_message, history or [], temperature, max_tokens)
+            return self._call_groq(system_prompt, user_message, safe_history, temperature, max_tokens)
         if self.provider == "gemini":
-            return self._call_gemini(system_prompt, user_message, history or [], temperature, max_tokens)
+            return self._call_gemini(system_prompt, user_message, safe_history, temperature, max_tokens)
         return None
 
     def _call_groq(
